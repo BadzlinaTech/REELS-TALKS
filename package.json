@@ -1,0 +1,13 @@
+{
+  "name": "reel-talk",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Movie & drama review hub — JavaScript interactivity, form validation, Netlify Functions (Node.js) and Netlify Blobs storage.",
+  "scripts": {
+    "dev": "npx netlify-cli@27.18.0 dev",
+    "deploy": "npx netlify-cli@27.18.0 deploy --prod"
+  },
+  "dependencies": {
+    "@netlify/blobs": "11.1.9"
+  }
+}

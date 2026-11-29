@@ -1,0 +1,7 @@
+# Netlify settings for Reel Talk
+[build]
+  publish = "public"              # the website files
+  functions = "netlify/functions" # the Node.js server-side code
+
+[functions]
+  node_bundler = "esbuild"
