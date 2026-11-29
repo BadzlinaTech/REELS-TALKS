@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reel Talk — Movie &amp; Drama Reviews</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Sora:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header>
+  <div class="nav-bar">
+    <div class="logo"><span class="reel">Reel</span> Talk</div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="#submit-review">Write a Review</a></li>
+    </ul>
+    <button class="menu-toggle" id="menuToggle" type="button" aria-label="Menu">☰</button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="marquee-lights" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+  <h1>Honest takes on <em>movies &amp; dramas</em>,<br>one review at a time.</h1>
+  <p>Filter by category, search a title, or add your own review — every review on this page is loaded live from the database.</p>
+  <a href="#reviews" class="btn btn-gold">Browse Reviews</a>
+  <a href="#submit-review" class="btn btn-ghost">Write a Review</a>
+</section>
+
+<main class="container" id="reviews">
+  <div class="controls">
+    <div class="filter-menu" id="filterMenu">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="movie">Movies</button>
+      <button class="filter-btn" data-filter="kdrama">K-Drama</button>
+      <button class="filter-btn" data-filter="mydrama">Malaysian Drama</button>
+      <button class="filter-btn" data-filter="series">Series</button>
+    </div>
+    <input type="search" class="search-box" id="searchBox" placeholder="Search a title...">
+  </div>
+
+  <p id="reviewCount"></p>
+
+  <div class="review-grid" id="reviewGrid">
+    <p id="noResults">No reviews match that filter/search — try something else, or be the first to review it below! 🎬</p>
+  </div>
+</main>
+
+<section id="submit-review">
+  <h2 class="section-heading">Write a <em>Review</em></h2>
+  <p class="section-sub">Your review is validated, sent to the Node.js server, saved to the database, and appears in the grid above instantly.</p>
+
+  <div class="form-panel">
+    <form id="reviewForm" novalidate>
+      <div class="form-grid">
+        <div class="form-row" id="row-title">
+          <label for="title">Title</label>
+          <input type="text" id="title" name="title" maxlength="80" placeholder="Movie or drama title">
+          <div class="error-msg">Title must be 2–80 characters.</div>
+        </div>
+
+        <div class="form-row" id="row-category">
+          <label for="category">Category</label>
+          <select id="category" name="category">
+            <option value="">-- Select --</option>
+            <option value="movie">Movie</option>
+            <option value="kdrama">K-Drama</option>
+            <option value="mydrama">Malaysian Drama</option>
+            <option value="series">Series</option>
+          </select>
+          <div class="error-msg">Please choose a category.</div>
+        </div>
+      </div>
+
+      <div class="form-row" id="row-rating">
+        <label>Your Rating</label>
+        <div class="star-input" id="starInput" aria-label="Choose a rating from 1 to 5 stars">
+          <span data-value="1">★</span>
+          <span data-value="2">★</span>
+          <span data-value="3">★</span>
+          <span data-value="4">★</span>
+          <span data-value="5">★</span>
+        </div>
+        <input type="hidden" id="rating" name="rating" value="">
+        <div class="error-msg">Please pick a star rating.</div>
+      </div>
+
+      <div class="form-row" id="row-reviewer">
+        <label for="reviewer">Your Name</label>
+        <input type="text" id="reviewer" name="reviewer" maxlength="40" placeholder="Display name">
+        <div class="error-msg">Name must be 2–40 characters.</div>
+      </div>
+
+      <div class="form-row" id="row-reviewText">
+        <label for="reviewText">Your Review</label>
+        <textarea id="reviewText" name="reviewText" rows="5" maxlength="1200" placeholder="What worked? What didn't? Would you recommend it?"></textarea>
+        <div class="char-count"><span id="charCount">0</span>/1200</div>
+        <div class="error-msg">Review must be 20–1200 characters.</div>
+      </div>
+
+      <button type="submit" class="btn btn-gold" style="width:100%;">Publish Review</button>
+      <div id="formStatus"></div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <p><span class="reel">Reel</span> Talk &mdash; built with HTML, CSS, JavaScript, Netlify Functions (Node.js) and Netlify Blobs.</p>
+  </footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>
